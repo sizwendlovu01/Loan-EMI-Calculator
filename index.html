@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan EMI Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>EMI Calculator</h1>
+        <form id="emi-form">
+            <div class="input-group">
+                <label for="principal">Principal Amount (P)</label>
+                <div class="input-wrapper">
+                    <span class="currency">$</span>
+                    <input type="number" id="principal" required min="1" step="any" placeholder="e.g. 50000">
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="rate">Annual Interest Rate (%)</label>
+                <div class="input-wrapper">
+                    <span class="percent">%</span>
+                    <input type="number" id="rate" required min="0.01" step="any" placeholder="e.g. 5.5">
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="tenure">Loan Tenure (Months) (N)</label>
+                <div class="input-wrapper">
+                    <span class="months-icon">📅</span>
+                    <input type="number" id="tenure" required min="1" step="1" placeholder="e.g. 60">
+                </div>
+            </div>
+            <div class="button-group">
+                <button type="submit">Calculate EMI</button>
+                <button type="reset" class="btn-reset">Reset</button>
+            </div>
+        </form>
+        <div id="result-container" class="hidden">
+            <h2>Monthly EMI</h2>
+            <div class="emi-amount" id="emi-result">$0.00</div>
+            <div class="summary">
+                <div class="summary-item">
+                    <span>Total Interest:</span>
+                    <span id="total-interest">$0.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Total Payment:</span>
+                    <span id="total-payment">$0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
